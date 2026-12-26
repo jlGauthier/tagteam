@@ -28,7 +28,7 @@ Waiting folders rank in the order RULES.md lists them, highest first. Priority o
 
 ## Ticket
 Filename: `{id}_{slug}.md` → `A0014_lap-timer.md`
-- id: your team's code from RULES.md (capital letters), immediately followed by 4 digits. Stable; it's the shorthand for the work. File under the team you work for; not listed → add your team to RULES.md first.
+- id: your team's code from RULES.md (capital letters), immediately followed by 4 digits. Stable; it's the shorthand for the work. The code keeps teams and branches from creating the same id. File under the team you work for; not listed → add your team to RULES.md first.
 - slug: a few lowercase words, hyphenated. Rename it freely.
 
 ```
@@ -85,18 +85,19 @@ Your team's highest number among the filenames in `.tagteam/`, compared as numbe
 | Reopen | move it from finished back to waiting or being-worked, reason in the log. |
 
 ## Deleting
-Delete freely: finished, dead, duplicate. Git keeps everything. **Stop sign: `git grep --untracked -w <id>` across the whole repo first** (tickets, code comments, docs, uncommitted files). If anything still references it, fix the reference or keep the ticket.
+Delete freely: finished, dead, duplicate. Git keeps everything. **Stop sign: `git grep --untracked -wE '<id>(_[a-z0-9-]+)?'` across the whole repo first** (tickets, code comments, docs, uncommitted files). If anything still references it, fix the reference or keep the ticket.
 
 ## Commit
 When work is committed, its ticket changes go in the same commit. Stage only your own tickets; in a shared working directory others' moves are theirs to commit. Ticket changes with no work (filing, reprioritizing) go in whenever the project commits. Who commits, and when, follows the project's own rules. No ticket ids needed in commit messages: the diff links work to ticket, and `git log --follow` on a ticket file shows its history.
 
 ## Finding things
-These skip the finished and not-committed-to folders (swap in the names from RULES.md; drop the flags for history):
+Swap in the folder names from RULES.md; drop the `--exclude-dir` flags for history:
 - Board: list the folders.
 - Mine: `grep -rlw 'assigned: ada' --exclude-dir=done --exclude-dir=backlog .tagteam/`
-- Free: `grep -rl '^assigned: -' --exclude-dir=done --exclude-dir=backlog .tagteam/`, minus anything tagged `blocked`.
+- Free work (waiting folders only): `grep -rl '^assigned: -' --exclude-dir=active --exclude-dir=review --exclude-dir=done --exclude-dir=backlog .tagteam/`, minus anything tagged `blocked`.
+- Free reviews: `grep -rl '^assigned: -' .tagteam/review/`
 - Blocked: `grep -rl 'tags:.*\bblocked\b' --exclude-dir=done --exclude-dir=backlog .tagteam/`
-- Who references A0014: `git grep --untracked -lw A0014`
+- Who references A0014: `git grep --untracked -lwE 'A0014(_[a-z0-9-]+)?'` (plain `-w A0014` misses filename links)
 - Open tasks in a ticket: `grep -c -- '- \[ \]' <file>`
 
 Gotchas:

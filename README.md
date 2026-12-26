@@ -33,13 +33,17 @@ Agents start every session with no memory. The ticket is what the next one reads
 
 ## Install
 
-1. Copy the skill to where your agent looks for skills. For Claude Code:
+1. Copy `skills/tagteam/` to where your agent looks for skills:
+
+   | Agent | For you | For everyone on a repo |
+   |---|---|---|
+   | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+   | Codex | `~/.codex/skills/` | `.agents/skills/` |
+
    ```
    git clone https://github.com/jlGauthier/tagteam
-   mkdir -p ~/.claude/skills
    cp -r tagteam/skills/tagteam ~/.claude/skills/
    ```
-   To share it with everyone on a repo, copy it to that repo's `.claude/skills/` instead.
 2. In your project, ask your agent to "set up tagteam", or follow [SETUP.md](skills/tagteam/SETUP.md) yourself.
 
 Then ask for what you want: "file a ticket for the login bug", "what's free?", "claim A0014", "hand this to sam".
@@ -50,6 +54,14 @@ Then ask for what you want: "file a ticket for the login bug", "what's free?", "
 
 **Repair is cheaper than prevention.** A rule that guards against a rare mistake is paid for on every ticket. Most mistakes here cost a rename or a file move to fix, and git keeps everything. So tagteam runs on convention, with a stop sign only where a mistake would go unnoticed: deleting a ticket something still points to.
 
-**Distributed coordination isn't free.** No file convention stops two people who never talk from picking up the same ticket. Most teams don't need to solve that, so tagteam doesn't charge everyone for it. If yours does, use ownership in the files, and let CI and review automerge tagteam edits. See [SETUP.md](skills/tagteam/SETUP.md#distributed-teams).
-
 **Small work, small overhead.** Twelve nits are one ticket with twelve lines, not twelve tickets.
+
+## To the Stars 🚀
+
+**Process has cost.** Every rule is paid on every ticket, by every person and agent, whether or not the mistake it guards against ever happens. Add it only where a mistake costs more than the rule.
+
+- **Prototyping alone:** your harness already runs the show. You may not need tagteam at all.
+- **One developer, a few agents:** the defaults are enough. Tickets hand every fresh session the context it lost.
+- **An organization:** hundreds of people, thousands of agents. A dropped handoff now costs more than preventing it, so build on top: CI that checks ticket format and unique ids, `CODEOWNERS` on `RULES.md`, a bot that clears `blocked` when a dependency closes, a dashboard that reads the folders. No file convention stops two people who never talk from picking up the same ticket; if separate clones keep colliding, put ownership in the files and automerge ticket edits ([SETUP.md](skills/tagteam/SETUP.md#distributed-teams)).
+
+None of that changes the files. Keep the folders, filenames and ticket format, and every tool built on top works on every project.

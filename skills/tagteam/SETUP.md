@@ -6,7 +6,8 @@
    - **Folders**: rename, add or remove folders to match how the project moves work. Each line says the folder's role (waiting, being worked, in review, finished, not committed to), so agents know where claims and reviews go. List waiting folders highest priority first; that order is their rank. Keep the list in sync with the folders on disk.
    - **Tags**: add the project's own tags; drop the ones it won't use. Keep `blocked`; the skill relies on it.
    - **Project rules**: write how this project reviews, tests and finishes work, in plain sentences (`UI changes need a screenshot`, `run npm test before commit`, `sam signs off on features`). Replace `none`.
-3. Commit `.tagteam/`.
+3. Add one line to the project's agent instructions (`AGENTS.md`, `CLAUDE.md`): `Tickets live in .tagteam/; read .tagteam/RULES.md first.` That way agents without the skill installed still find the board.
+4. Commit `.tagteam/`.
 
 Anything RULES.md says overrides the tagteam skill's defaults.
 

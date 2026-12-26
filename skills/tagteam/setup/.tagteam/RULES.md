@@ -20,7 +20,7 @@ A: <team>
 - `lane_<name>`: workstream
 
 ## Keep it small
-- Group related small work into one ticket with a task list. A review that finds 12 nits is one ticket with 12 lines, not 12 tickets.
+- Group related small work into one ticket with a task list. A review that finds 12 nits adds 12 lines to the ticket it reviewed, not 12 tickets.
 - Split out only the exceptions: the item that turns out hard, the item that's blocked. Give each its own ticket, link it from its line, and close the group when the rest is done.
 - An epic is a ticket whose task lines are links.
 - Small work, small overhead.

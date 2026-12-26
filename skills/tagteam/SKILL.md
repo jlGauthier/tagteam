@@ -28,7 +28,7 @@ Waiting folders rank in the order RULES.md lists them, highest first. Priority o
 
 ## Ticket
 Filename: `{id}_{slug}.md` → `A0014_lap-timer.md`
-- id: your team's code from RULES.md (capital letters), immediately followed by 4 digits. Stable; it's the shorthand for the work. The code keeps teams and branches from creating the same id. File under the team you work for; not listed → add your team to RULES.md first.
+- id: your team's code from RULES.md (capital letters), immediately followed by 4 digits. Stable; it's the shorthand for the work. Refer to tickets by id. File under the team you work for; not listed → add your team to RULES.md first.
 - slug: a few lowercase words, hyphenated. Rename it freely.
 
 ```
@@ -47,7 +47,7 @@ Show current and best lap in the HUD corner. Done when it resets each lap and be
 - Line 1 is the title, then a blank line, then the three fields, then a blank line.
 - All three fields, every ticket, `-` when empty: `assigned:` a person, team or agent (`-` = free) · `tags:` comma-separated · `links:` related ids.
 - Body: what, where, done when.
-- `## Log` is optional. **Less is more.** Worth a line: created, blocked and why, review findings, handoff notes, a human's words. Not worth one: moves, claims, priority changes; the folder already says it.
+- `## Log` is optional. **Less is more.** Worth a line: created, blocked and why, handoff notes, a human's words. Not worth one: moves, claims, priority changes; the folder already says it.
 - The one tag this skill relies on is `blocked`. Every other tag belongs to RULES.md.
 
 ## Task lists
@@ -61,14 +61,14 @@ Several pieces of work in one ticket go in a `## Tasks` list after the body:
 - [x] 5. dropped: duplicate of 2
 ```
 - `[ ]` open · `[x]` finished, split out, or dropped.
-- Split out: `split → <new id>` plus a few words, checked right away; it's no longer this ticket's work.
+- Split out: `split → <new id>` plus a few words, checked right away.
 - Dropped: `dropped: why`, checked.
 - Numbers never change and are never reused, so `A0014.3` always means the same line. Add new lines at the end.
 - An epic is a ticket whose lines are plain links: `- [ ] 1. → A0020`, checked when A0020 finishes.
 - All lines checked → the ticket can finish.
 
 ## Next id
-Your team's highest number among the filenames in `.tagteam/`, compared as numbers, + 1. Match the code followed immediately by digits, so team `A` never counts `AB0007`. Write the file right away, then check that only one file carries that id; if two do, the later one takes the next number.
+Your team's highest number among the filenames in `.tagteam/`, compared as numbers, + 1. Match the code followed immediately by digits, so team `A` never counts `AB0007`. Write the file right away, then check that only one file carries that id; if two do, whoever notices renumbers theirs.
 
 ## Moves
 | To | Do |
@@ -76,32 +76,35 @@ Your team's highest number among the filenames in `.tagteam/`, compared as numbe
 | File | next id, write it into a waiting folder (or not-committed-to), log `created`. |
 | Reprioritize | move it between waiting folders. |
 | Claim | move it to being-worked, `assigned:` you. |
-| Release | move it back to a waiting folder, `assigned: -`, a log line if there's progress to pass on. |
-| Hand off | change `assigned:`. A log line if there's something to pass on. |
+| Release | move it back to a waiting folder, `assigned: -`. |
+| Hand off | change `assigned:`. |
 | Block | add the `blocked` tag, reason in the log. Remove the tag when it clears. |
-| Review | move it to in-review. |
-| Kick back | move it back to being-worked, `assigned:` the worker, findings in the log. |
-| Finish | move it to finished. Then grep its id: check its line in any epic, and clear `blocked` on tickets waiting on it, if it was their only blocker (check the log). |
+| Send to review | move it to in-review, `assigned: -`. |
+| Take a review | `assigned:` you. |
+| Pass review | anything you can fix during the review, fix. Then finish it. |
+| Fail review | findings you can't fix become new task lines. Move it back to a waiting folder, `assigned: -`. |
+| Finish | move it to finished. Then grep its id: check its line in any epic, and clear `blocked` on tickets waiting on it, if it was their only blocker. |
 | Reopen | move it from finished back to waiting or being-worked, reason in the log. |
 
+Work goes back to the queue, not to its author: the ticket carries the context.
+
 ## Deleting
-Delete freely: finished, dead, duplicate. Git keeps everything. **Stop sign: `git grep --untracked -wE '<id>(_[a-z0-9-]+)?'` across the whole repo first** (tickets, code comments, docs, uncommitted files). If anything still references it, fix the reference or keep the ticket.
+Delete freely; git keeps everything. **Stop sign: `git grep --untracked -wE '<id>(_[a-z0-9-]+)?'` across the whole repo first.** If anything still references it, fix the reference or keep the ticket.
 
 ## Commit
-When work is committed, its ticket changes go in the same commit. Stage only your own tickets; in a shared working directory others' moves are theirs to commit. Ticket changes with no work (filing, reprioritizing) go in whenever the project commits. Who commits, and when, follows the project's own rules. No ticket ids needed in commit messages: the diff links work to ticket, and `git log --follow` on a ticket file shows its history.
+Ticket changes go in the same commit as the work they describe. Stage only your own tickets. No ticket ids needed in commit messages.
 
 ## Finding things
 Swap in the folder names from RULES.md; drop the `--exclude-dir` flags for history:
-- Board: list the folders.
 - Mine: `grep -rlw 'assigned: ada' --exclude-dir=done --exclude-dir=backlog .tagteam/`
-- Free work (waiting folders only): `grep -rl '^assigned: -' --exclude-dir=active --exclude-dir=review --exclude-dir=done --exclude-dir=backlog .tagteam/`, minus anything tagged `blocked`.
+- Free work: `grep -rl '^assigned: -' --exclude-dir=active --exclude-dir=review --exclude-dir=done --exclude-dir=backlog .tagteam/`, minus anything tagged `blocked`.
 - Free reviews: `grep -rl '^assigned: -' .tagteam/review/`
 - Blocked: `grep -rl 'tags:.*\bblocked\b' --exclude-dir=done --exclude-dir=backlog .tagteam/`
-- Who references A0014: `git grep --untracked -lwE 'A0014(_[a-z0-9-]+)?'` (plain `-w A0014` misses filename links)
+- Who references A0014: `git grep --untracked -lwE 'A0014(_[a-z0-9-]+)?'`
 - Open tasks in a ticket: `grep -c -- '- \[ \]' <file>`
 
 Gotchas:
-- Check the hits: `-w 'assigned: ada'` also matches `ada-bot`.
-- `.tagteam` is hidden: Claude Code's Grep searches it; plain `rg` needs `--hidden`.
+- `-w 'assigned: ada'` also matches `ada-bot`.
+- `.tagteam` is hidden: plain `rg` needs `--hidden`.
 - Don't end patterns with `$`: Windows checkouts end lines in `\r\n` and ripgrep's `$` misses them. Use `-w` or `\b`, but never `\b` right after `-`.
 - A ticket's path changes on every move. Find it by id right before editing.

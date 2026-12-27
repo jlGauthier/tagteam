@@ -22,7 +22,7 @@ The folder is the ticket's status. Folders play five roles; RULES.md names the p
 | being worked | `active/` |
 | in review | `review/` |
 | finished | `done/` |
-| not committed to | `backlog/` |
+| unscheduled | `backlog/` |
 
 Waiting folders rank in the order RULES.md lists them, highest first. Priority only matters while a ticket waits.
 
@@ -68,12 +68,12 @@ Several pieces of work in one ticket go in a `## Tasks` list after the body:
 - All lines checked → the ticket can finish.
 
 ## Next id
-Your team's highest number among the filenames in `.tagteam/`, compared as numbers, + 1. Match the code followed immediately by digits, so team `A` never counts `AB0007`. Write the file right away, then check that only one file carries that id; if two do, whoever notices renumbers theirs.
+Your team's highest number among the filenames in `.tagteam/`, compared as numbers, + 1. Match the code followed immediately by digits, so team `A` never counts `AB0007`. Write the file right away, then check that only one file carries that id; if two do, whoever notices renumbers their own.
 
 ## Moves
 | To | Do |
 |---|---|
-| File | next id, write it into a waiting folder (or not-committed-to), log `created`. |
+| File | next id, write it into a waiting folder (or unscheduled), log `created`. |
 | Reprioritize | move it between waiting folders. |
 | Claim | move it to being-worked, `assigned:` you. |
 | Release | move it back to a waiting folder, `assigned: -`. |

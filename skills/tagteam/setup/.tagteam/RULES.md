@@ -7,11 +7,11 @@ A: <team>
 - `p0/` waiting: drop everything
 - `p1/` waiting: next
 - `p2/` waiting: soon
-- `p3/` waiting: committed, low
+- `p3/` waiting: low
 - `active/` being worked
 - `review/` in review
 - `done/` finished
-- `backlog/` not committed to
+- `backlog/` unscheduled
 
 ## Tags
 - `feature` `bug` `debt` `task`: kind of work
